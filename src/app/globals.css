@@ -2,18 +2,19 @@
 
 /* ---------------------------------------------------------------------------
    Design tokens
-   Light neutral ground, near-black ink and one orange accent (taken from the
-   reference moodboard). The interface stays neutral; colour comes from the
-   project pictures and the accent marks the one main action.
+   Near-black ground, light ink and one orange accent. The interface stays
+   neutral; colour comes from the project pictures and the accent marks the one
+   main action. "night" is for dark text and fills on light or orange surfaces.
 --------------------------------------------------------------------------- */
 @theme {
-  --color-bg: #f0f0ee;
-  --color-surface: #e3e3e1;
-  --color-ink: #0e0e0e;
-  --color-muted: #5c5c5a;
+  --color-bg: #0e0e0e;
+  --color-surface: #1c1c1c;
+  --color-ink: #f0f0ee;
+  --color-night: #0e0e0e;
+  --color-muted: #a6a6a2;
   --color-accent: #ec4610;
-  --color-line: rgb(14 14 14 / 0.14);
-  --color-line-strong: rgb(14 14 14 / 0.34);
+  --color-line: rgb(240 240 238 / 0.16);
+  --color-line-strong: rgb(240 240 238 / 0.36);
 
   --font-sans: var(--font-work-sans), system-ui, sans-serif;
 
@@ -26,6 +27,7 @@
 }
 
 :root {
+  color-scheme: dark;
   --nav: 72px;
   --gut: 80px;
   --padt: 120px;
@@ -204,7 +206,7 @@
 
   .btn--primary {
     background: var(--color-accent);
-    color: var(--color-ink);
+    color: var(--color-night);
   }
 
   .btn--secondary {
@@ -249,7 +251,7 @@
     }
 
     .btn--secondary:hover {
-      background: rgb(14 14 14 / 0.05);
+      background: rgb(240 240 238 / 0.08);
       border-color: var(--color-ink);
     }
 
@@ -348,6 +350,7 @@
     gap: 7px;
     padding: 0 10px 0 8px;
     background: #fff;
+    color: var(--color-night);
   }
 
   /* Skill tiles: a logo and the tool's name, one height for every tile */
@@ -360,6 +363,7 @@
     border: 1px solid var(--color-line);
     border-radius: var(--radius-sm);
     background: #fff;
+    color: var(--color-night);
     font-size: 15px;
     font-weight: 500;
     line-height: 1;
@@ -382,13 +386,13 @@
     border: 1px solid var(--color-line);
     border-radius: var(--radius-md);
     background: #fff;
+    color: var(--color-night);
   }
 
   .logo-plate__type {
     font-size: 17px;
     font-weight: 500;
     letter-spacing: -0.01em;
-    color: var(--color-ink);
     text-align: center;
     line-height: 1.15;
   }
@@ -437,6 +441,17 @@
     border-radius: var(--radius-md);
   }
 
+  /* Beige tile behind the project diagrams: everything inside turns dark on light */
+  .panel--beige {
+    --color-bg: #ebe6dc;
+    --color-surface: #d6cfc1;
+    --color-ink: #0e0e0e;
+    --color-muted: #504c44;
+    --color-line: rgb(14 14 14 / 0.16);
+    --color-line-strong: rgb(14 14 14 / 0.36);
+    color: var(--color-ink);
+  }
+
   .frame {
     position: relative;
     overflow: hidden;
@@ -456,7 +471,7 @@
     .card--linked:hover {
       transform: translateY(-2px);
       border-color: var(--color-line-strong);
-      box-shadow: 0 10px 24px rgb(14 14 14 / 0.08);
+      box-shadow: 0 10px 24px rgb(0 0 0 / 0.4);
       transition-duration: 180ms;
     }
 
@@ -513,34 +528,105 @@
   }
 
   /* -------------------------------------------------------------------------
-     Hero: exactly the first screen on desktop
+     Hero: a photo filling the first screen, words over its darkened lower part
   ------------------------------------------------------------------------- */
   .hero {
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
-    min-height: 100svh;
-    padding-top: calc(var(--nav) + 32px);
-    padding-bottom: 24px;
+    justify-content: flex-end;
+    min-height: max(100svh, 600px);
+    padding-top: var(--nav);
+    padding-bottom: 32px;
+    overflow: hidden;
+    background: var(--color-night);
+    color: #fff;
   }
 
-  /* Stacked: the words take what they need, the picture fills the rest of the screen */
-  .hero__grid {
-    flex: 1;
-    grid-template-rows: auto minmax(180px, 1fr);
-    row-gap: 24px;
+  /* The position keeps the face above the words on wide and narrow screens */
+  .hero__photo {
+    position: absolute;
+    inset: var(--nav) 0 0;
+    z-index: -2;
+    width: 100%;
+    height: calc(100% - var(--nav));
+    object-fit: cover;
+    object-position: 54% 70%;
   }
 
-  @media (min-width: 1024px) {
-    .hero {
-      height: 100svh;
-      min-height: 640px;
-      max-height: 1080px;
-      padding-top: 120px;
-      padding-bottom: 64px;
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 40% 0 0;
+    z-index: -1;
+    background: linear-gradient(transparent, rgb(14 14 14 / 0.72) 45%, rgb(14 14 14 / 0.88) 85%, var(--color-night));
+  }
+
+  .hero__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero__role {
+    font-weight: 600;
+    color: #ff6a3a;
+  }
+
+  .hero__role::after {
+    content: "";
+    display: inline-block;
+    width: 2px;
+    height: 0.9em;
+    margin-left: 3px;
+    vertical-align: -0.1em;
+    background: currentColor;
+  }
+
+  .hero__links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    width: 100%;
+    margin-top: 20px;
+  }
+
+  .btn--photo {
+    width: 100%;
+    border-color: rgb(255 255 255 / 0.4);
+    background: rgb(14 14 14 / 0.72);
+    color: #fff;
+  }
+
+  .hero :focus-visible {
+    outline-color: #fff;
+  }
+
+  /* Phones: the text is taller, so the photo moves up and fades out below */
+  @media (max-width: 639px) {
+    .hero__photo {
+      top: -14%;
+      height: 100%;
     }
 
-    .hero__grid {
-      grid-template-rows: minmax(0, 1fr);
+    .hero::before {
+      background: linear-gradient(transparent, rgb(14 14 14 / 0.75) 35%, var(--color-night) 76%);
+    }
+  }
+
+  @media (min-width: 640px) {
+    .hero__links {
+      display: flex;
+      justify-content: center;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .btn--photo:hover {
+      background: var(--color-night);
+      border-color: #fff;
     }
   }
 
@@ -562,7 +648,7 @@
     color: color-mix(
       in srgb,
       var(--tone, var(--color-ink)) calc(var(--w) * 100%),
-      rgb(14 14 14 / 0.55)
+      rgb(240 240 238 / 0.5)
     );
   }
 
@@ -689,34 +775,81 @@
   }
 
   /* Coil figure */
-  .coil__turn {
-    fill: none;
-    stroke: var(--color-line-strong);
-    stroke-width: 1;
+  .coil {
+    container-type: inline-size;
+  }
+
+  /* Path large, the two CAD views stacked beside it */
+  .coil__grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 12px 20px;
   }
 
   .coil__path {
-    fill: none;
-    stroke: var(--color-ink);
-    stroke-width: 1.5;
+    position: relative;
+    grid-row: span 2;
+    align-self: center;
   }
 
-  .coil__way {
-    fill: var(--color-surface);
-    stroke: var(--color-ink);
-    stroke-width: 1;
+  .coil__canvas {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1;
   }
 
-  .coil__tool {
-    fill: var(--color-accent);
-    offset-rotate: 0deg;
+  .coil__view img {
+    width: 100%;
+    height: auto;
+  }
+
+  .coil__view figcaption {
+    margin-top: 6px;
+  }
+
+  /* Narrow container: the path on top, the views side by side below */
+  @container (max-width: 439px) {
+    .coil__grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .coil__path {
+      grid-row: auto;
+      grid-column: 1 / -1;
+    }
+  }
+
+  /* Above the card's full-size link */
+  .coil__toggle {
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    color: var(--color-muted);
+    cursor: pointer;
+  }
+
+  .coil__toggle:hover {
+    color: var(--color-ink);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .coil__toggle {
+      display: none;
+    }
   }
 }
 
 /* ---------------------------------------------------------------------------
    Motion
-   Three places only: the hero's entrance on load, the statement moment, and
-   the hover and press layer above. Nothing fades in on scroll.
+   Four places only: the hero (entrance and typed role), the statement moment, the
+   rotating coil path (CoilFigure.tsx), and the hover and press layer above. Nothing
+   fades in on scroll.
 --------------------------------------------------------------------------- */
 @keyframes rise {
   from {
@@ -756,15 +889,6 @@
   }
 }
 
-@keyframes tool-run {
-  from {
-    offset-distance: 0%;
-  }
-  to {
-    offset-distance: 100%;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   .enter-mask {
     display: inline-block;
@@ -795,20 +919,11 @@
       opacity: 1;
       animation: pulse-run 3.2s linear infinite;
     }
-
-    .card:hover .coil__tool,
-    .dg-host:hover .coil__tool {
-      animation: tool-run 3.2s linear infinite;
-    }
   }
 
   .card:focus-within .dg__pulse {
     opacity: 1;
     animation: pulse-run 3.2s linear infinite;
-  }
-
-  .card:focus-within .coil__tool {
-    animation: tool-run 3.2s linear infinite;
   }
 }
 

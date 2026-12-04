@@ -37,7 +37,9 @@ export function Education() {
                 const logo = orgLogo(item.issuer);
                 return (
                   <li key={item.name} className="rule-t flex items-center gap-4 py-4">
-                    <span className="flex h-8 w-[104px] flex-none items-center">
+                    <span
+                      className={`flex h-9 w-[120px] flex-none items-center ${logo ? "justify-center rounded-sm bg-white" : ""}`}
+                    >
                       {logo ? (
                         <LogoImg logo={logo} height={logo.kind === "wordmark" ? 13 : 22} />
                       ) : (

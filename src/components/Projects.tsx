@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { featured, projects, type Project } from "@/data/projects";
-import { CoilFigure, Diagram } from "./Diagram";
+import { CoilFigure } from "./CoilFigure";
+import { Diagram } from "./Diagram";
 import { Arrow, Chips, SectionHead } from "./ui";
 
 function Meta({ project }: { project: Project }) {
@@ -32,7 +33,7 @@ function FeaturedProject({ project }: { project: Project }) {
           </span>
         </p>
       </div>
-      <div className="panel col-span-12 flex flex-col justify-between gap-4 p-5 sm:p-8 lg:col-span-7">
+      <div className="panel panel--beige col-span-12 flex flex-col justify-between gap-4 p-5 sm:p-8 lg:col-span-7">
         <div className="mx-auto w-full max-w-[520px]">
           <CoilFigure />
         </div>
@@ -59,7 +60,7 @@ function ProjectCard({ project }: { project: Project }) {
           <span className="chip absolute left-4 top-4 border-transparent bg-bg">{project.image.kind}</span>
         </div>
       ) : project.diagram ? (
-        <div className="panel m-2 flex items-center rounded-[14px] p-5 sm:aspect-[16/10] sm:p-8">
+        <div className="panel panel--beige m-2 flex items-center rounded-[14px] p-5 sm:aspect-[16/10] sm:p-8">
           <Diagram data={project.diagram} />
         </div>
       ) : null}

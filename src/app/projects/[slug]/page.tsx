@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
-import { CoilFigure, Diagram } from "@/components/Diagram";
+import { CoilFigure } from "@/components/CoilFigure";
+import { Diagram } from "@/components/Diagram";
 import { OrgPlate } from "@/components/Logo";
 import { orgLogo } from "@/data/logos";
 import { Arrow, Chips } from "@/components/ui";
@@ -94,13 +95,13 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
               />
               <span className="chip absolute left-4 top-4 border-transparent bg-bg">{project.image.kind}</span>
             </div>
-            <div className="panel col-span-12 flex flex-col justify-between gap-6 rounded-[20px] p-6 sm:p-8 lg:col-span-5">
+            <div className="panel panel--beige col-span-12 flex flex-col justify-between gap-6 rounded-[20px] p-6 sm:p-8 lg:col-span-5">
               {project.figure === "coil" ? <CoilFigure /> : null}
               {project.diagram ? <Diagram data={project.diagram} /> : null}
             </div>
           </div>
         ) : project.diagram ? (
-          <div className="dg-host panel mb-10 rounded-[20px] p-6 sm:mb-14 sm:p-12 lg:p-16">
+          <div className="dg-host panel panel--beige mb-10 rounded-[20px] p-6 sm:mb-14 sm:p-12 lg:p-16">
             <Diagram data={project.diagram} />
           </div>
         ) : null}
